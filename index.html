@@ -824,4 +824,105 @@
 
         // 绘制顶部星星
         const topProjected = project3D(0, topY - centerY, 0);
-        const star
+        const starAlpha = Math.min(1, Math.max(0, (elapsed - 1.5) / 1.5));
+        if (starAlpha > 0) {
+          const starBaseSize = Math.min(width, height) * 0.025;
+          const starSize = starBaseSize * (0.8 + 0.2 * Math.sin(elapsed * 2));
+          drawStar(topProjected.x, topProjected.y, starSize, starAngle, starAlpha);
+        }
+
+        // 星星自转
+        starAngle += 0.02;
+
+        animationId = requestAnimationFrame(animate);
+      }
+
+      function startTreeAnimation() {
+        // 重置
+        if (animationId) cancelAnimationFrame(animationId);
+        resizeTreeCanvas();
+        generateTreeParticles();
+        generateGoldParticles();
+        rotationY = 0;
+        targetRotationY = 0;
+        starAngle = 0;
+        introProgress = 0;
+        isAnimating = true;
+        animStartTime = performance.now();
+        canvas.classList.add('active');
+        document.getElementById('treeUI').classList.add('show');
+        snowCanvas.classList.add('active');
+        initSnow();
+        drawSnow();
+
+        // 开始绘制
+        animationId = requestAnimationFrame(animate);
+      }
+
+      // 点击十字光芒
+      crossStar.addEventListener('click', (e) => {
+        e.stopPropagation();
+        letterWrapper.classList.remove('show');
+        signature.classList.remove('show');
+        // 隐藏锁屏相关
+        lockPanel.classList.add('hidden');
+        unlockBtn.style.display = 'none';
+
+        // 开始圣诞树动画
+        startTreeAnimation();
+      });
+
+      // 鼠标/触摸拖拽旋转
+      let startX = 0;
+      let startRotY = 0;
+
+      function onPointerDown(e) {
+        if (!isAnimating) return;
+        isDragging = true;
+        autoRotate = false;
+        startX = e.clientX || (e.touches && e.touches[0].clientX) || 0;
+        startRotY = targetRotationY;
+      }
+
+      function onPointerMove(e) {
+        if (!isDragging || !isAnimating) return;
+        e.preventDefault();
+        const clientX = e.clientX || (e.touches && e.touches[0].clientX) || 0;
+        const deltaX = clientX - startX;
+        targetRotationY = startRotY + deltaX * 0.01;
+      }
+
+      function onPointerUp() {
+        isDragging = false;
+        autoRotate = true;
+      }
+
+      canvas.addEventListener('mousedown', onPointerDown);
+      window.addEventListener('mousemove', onPointerMove);
+      window.addEventListener('mouseup', onPointerUp);
+
+      canvas.addEventListener('touchstart', onPointerDown, { passive: false });
+      window.addEventListener('touchmove', onPointerMove, { passive: false });
+      window.addEventListener('touchend', onPointerUp);
+
+      // 点击画布重播（且不冲突拖拽）
+      let clickStartTime = 0;
+      canvas.addEventListener('mousedown', () => { clickStartTime = Date.now(); });
+      canvas.addEventListener('mouseup', (e) => {
+        if (Date.now() - clickStartTime < 200 && Math.abs(e.clientX - startX) < 5) {
+          // 短暂点击视为重播
+          if (isAnimating) {
+            startTreeAnimation();
+          }
+        }
+      });
+
+      // 防止触摸时页面滚动
+      document.addEventListener('touchmove', (e) => {
+        if (isAnimating) e.preventDefault();
+      }, { passive: false });
+
+    })();
+  </script>
+</body>
+</html>
