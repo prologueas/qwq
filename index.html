@@ -17,7 +17,7 @@
     .gear3 { width: 150px; height: 150px; bottom: 20%; left: 3%; transform: rotate(40deg); opacity: 0.15; }
     .main { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; z-index: 10; pointer-events: none; }
     .main > * { pointer-events: auto; }
-
+    
     /* 密码锁 */
     .lock-panel { position: absolute; top: calc(50% - 2cm - 80px); left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; transition: opacity 1s ease, visibility 1s; }
     .lock-panel.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
@@ -59,6 +59,7 @@
     .hint-text { position: absolute; bottom: 1.2rem; left: 50%; transform: translateX(-50%); font-family: 'Cormorant Garamond', serif; font-size: clamp(0.65rem, 3vw, 0.9rem); letter-spacing: 2px; color: #888; text-shadow: 0 0 8px #000; white-space: nowrap; }
     #snowCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 105; opacity: 0; transition: opacity 1.5s ease; }
     #snowCanvas.active { opacity: 1; }
+    
     @media (max-width: 700px) { .lock-panel { top: calc(50% - 2cm - 65px); } }
   </style>
 </head>
@@ -165,7 +166,7 @@
         snowflakes.forEach(f => {
           snowCtx.beginPath(); snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
           snowCtx.fillStyle = `rgba(255,255,255,${f.alpha})`;
-          snowCtx.shadowColor = '#fff'; snowCtx.shadowBlur = 5; snowCtx.fill(); snowCtx.shadowBlur = 0;
+          snowCtx.fill();
           f.y += f.speed; f.x += f.drift;
           if (f.y > snowHeight + 10) { f.y = -10; f.x = Math.random() * snowWidth; }
           if (f.x > snowWidth + 10) f.x = -10; if (f.x < -10) f.x = snowWidth + 10;
@@ -174,41 +175,22 @@
       }
       window.addEventListener('resize', initSnow); initSnow();
 
-      // ===== 粒子圣诞树（性能极速优化版） =====
+      // ===== 圣诞树 纯色锐利粒子版 =====
       const canvas = document.getElementById('treeCanvas'), ctx = canvas.getContext('2d');
       let width, height, centerX, centerY;
       let rotationY = 0, targetRotationY = 0, isDragging = false, autoRotate = true;
       
-      // 优化性能：重新分配粒子数量，且放弃使用 shadowBlur（极耗性能）
-      const TREE_PARTICLES = 3500, GOLD_PARTICLES = 800; 
+      const TREE_PARTICLES = 3200, GOLD_PARTICLES = 800; 
       let treeParticles = [], goldParticles = [];
-      let starAngle = 0, animStartTime = 0, isAnimating = false, animationId = null, introProgress = 0;
+      let starAngle = 0, animStartTime = 0, isAnimating = false, animationId = null;
       const TREE_HEIGHT = 0.75, TREE_RADIUS = 0.28, BOTTOM_Y = 0.9, TOP_Y = 0.12;
 
-      // 预生成辉光贴图，取代极慢的 canvas shadowBlur
-      function createGlowSprite(colorStr) {
-        const c = document.createElement('canvas');
-        c.width = 32; c.height = 32;
-        const cx = c.getContext('2d');
-        const grad = cx.createRadialGradient(16, 16, 0, 16, 16, 16);
-        grad.addColorStop(0, `rgba(${colorStr}, 1)`);
-        grad.addColorStop(0.4, `rgba(${colorStr}, 0.6)`);
-        grad.addColorStop(1, `rgba(${colorStr}, 0)`);
-        cx.fillStyle = grad;
-        cx.fillRect(0, 0, 32, 32);
-        return c;
-      }
-      // 制作成图片元素供 drawImage 极速渲染
-      const greenSprite = new Image(); greenSprite.src = createGlowSprite('120, 255, 120').toDataURL();
-      const goldSprite = new Image(); goldSprite.src = createGlowSprite('255, 220, 100').toDataURL();
-      
       function resizeTreeCanvas() {
         width = window.innerWidth; height = window.innerHeight;
-        // 高清屏幕适配，解决像素模糊
         const dpr = window.devicePixelRatio || 1;
         canvas.width = width * dpr; canvas.height = height * dpr;
         canvas.style.width = width + 'px'; canvas.style.height = height + 'px';
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); // 缩放上下文，后续照常使用逻辑像素
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         centerX = width * 0.5; centerY = height * 0.5;
       }
       window.addEventListener('resize', () => { resizeTreeCanvas(); if (isAnimating) startTreeAnimation(); });
@@ -220,14 +202,14 @@
         for (let i = 0; i < TREE_PARTICLES; i++) {
           const t = Math.random();
           const r = treeR * (1 - t) * Math.sqrt(Math.random()) * 0.95;
-          treeParticles.push({ t, baseR: r, angle: Math.random() * Math.PI * 2, size: 0.8 + Math.random() * 1.5, speed: 0.2 + Math.random() * 0.4 });
+          treeParticles.push({ t, baseR: r, angle: Math.random() * Math.PI * 2, size: 1.2 + Math.random() * 1.2, speed: 0.2 + Math.random() * 0.4 });
         }
       }
       function generateGoldParticles() {
         goldParticles = [];
         for (let i = 0; i < GOLD_PARTICLES; i++) {
           const t = Math.random();
-          goldParticles.push({ t, angleOffset: Math.random() * Math.PI * 2, turns: 2.5 + Math.random() * 2, radiusFactor: 0.9 + Math.random() * 0.3, size: 0.8 + Math.random() * 1.5, speed: 0.15 + Math.random() * 0.3 });
+          goldParticles.push({ t, angleOffset: Math.random() * Math.PI * 2, turns: 2.5 + Math.random() * 2, radiusFactor: 0.9 + Math.random() * 0.3, size: 1.0 + Math.random() * 1.2, speed: 0.15 + Math.random() * 0.3 });
         }
       }
       function project3D(x, y, z) {
@@ -268,21 +250,26 @@
         const baseY = height * BOTTOM_Y, topY = height * TOP_Y, actualH = baseY - topY;
         const treeR = Math.min(width, height) * TREE_RADIUS;
 
-        // 使用 drawImage 和预生成的发光贴图（替代 canvas shadowBlur）
-        // 1. 树粒子
+        // 1. 树主体粒子（纯色、锐利硬边缘，绝不糊成一团）
         treeParticles.forEach(p => {
           const y3d = baseY - actualH * p.t;
           const angle = p.angle + rotationY * (0.8 + p.t * 0.4);
           const x3d = Math.cos(angle) * p.baseR, z3d = Math.sin(angle) * p.baseR;
           const proj = project3D(x3d, (y3d - centerY) + Math.sin(elapsed * 2 + p.angle * 3) * 0.02 * height, z3d);
           
-          const depthAlpha = Math.max(0.2, Math.min(1, (proj.z + 300) / 600));
-          const size = p.size * proj.scale * 12; // 贴图放大
-          ctx.globalAlpha = depthAlpha;
-          ctx.drawImage(greenSprite, proj.x - size/2, proj.y - size/2, size, size);
+          const depthAlpha = Math.max(0.15, Math.min(1, (proj.z + 300) / 600));
+          // 远处的粒子暗，近处的粒子亮绿
+          const g = Math.floor(120 + depthAlpha * 135); 
+          const r = Math.floor(20 + depthAlpha * 40);
+          const b = Math.floor(30 + depthAlpha * 30);
+          
+          ctx.beginPath();
+          ctx.arc(proj.x, proj.y, p.size * proj.scale * 1.5, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${depthAlpha})`;
+          ctx.fill();
         });
 
-        // 2. 金色螺旋粒子
+        // 2. 金黄色的螺旋环绕粒子
         goldParticles.forEach(p => {
           const y3d = baseY - actualH * p.t;
           const angle = p.angleOffset + rotationY + p.t * Math.PI * 2 * p.turns;
@@ -291,11 +278,13 @@
           const proj = project3D(x3d, y3d - centerY, z3d);
           
           const depthAlpha = Math.max(0.2, Math.min(1, (proj.z + 300) / 600));
-          const size = p.size * proj.scale * 14;
-          ctx.globalAlpha = depthAlpha * (0.6 + 0.4 * Math.sin(elapsed * 3 + p.angleOffset));
-          ctx.drawImage(goldSprite, proj.x - size/2, proj.y - size/2, size, size);
+          const alpha = depthAlpha * (0.6 + 0.4 * Math.sin(elapsed * 3 + p.angleOffset));
+          
+          ctx.beginPath();
+          ctx.arc(proj.x, proj.y, p.size * proj.scale * 1.5, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 215, 0, ${alpha})`; // 纯金色
+          ctx.fill();
         });
-        ctx.globalAlpha = 1.0; // 恢复透明度
 
         // 3. 顶部星星
         const topProj = project3D(0, topY - centerY, 0);
