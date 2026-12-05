@@ -1,613 +1,827 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>哥特英伦 · 齿轮密语</title>
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>哥特英伦 · 齿轮密语 · 圣诞树</title>
+  <!-- 引入 Cormorant Garamond 字体 -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+    }
 
-  body {
-    background: #050505;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-family: 'Times New Roman', Georgia, serif;
-    overflow: hidden;
-  }
+    body {
+      background: #000;
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+    }
 
-  .scene {
-    position: relative;
-    width: 100vw;
-    height: 100vh;
-    background: radial-gradient(circle at 35% 35%, #1c1c1c 0%, #030303 100%);
-    overflow: hidden;
-    box-shadow: inset 0 0 200px #000;
-  }
+    /* 主场景 */
+    .scene {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      background: radial-gradient(circle at 40% 40%, #151515 0%, #000 100%);
+      overflow: hidden;
+    }
 
-  /* 胶片颗粒噪点 */
-  .scene::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJmIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjc1IiBudW1PY3RhdmVzPSI0IiAvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCNmKSIgb3BhY2l0eT0iMC4xNSIvPjwvc3ZnPg==');
-    opacity: 0.35;
-    pointer-events: none;
-    z-index: 30;
-    mix-blend-mode: overlay;
-  }
+    /* 胶片颗粒 */
+    .scene::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJmIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjc1IiBudW1PY3RhdmVzPSI0IiAvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCNmKSIgb3BhY2l0eT0iMC4xNSIvPjwvc3ZnPg==');
+      opacity: 0.3;
+      pointer-events: none;
+      z-index: 30;
+      mix-blend-mode: overlay;
+    }
 
-  /* 齿轮装饰 */
-  .gear {
-    position: absolute;
-    border-radius: 50%;
-    background: radial-gradient(circle, #3a3a3a 0%, #0c0c0c 90%);
-    border: 2px solid #2a2a2a;
-    box-shadow: 0 0 20px #000, inset 0 0 15px #000;
-    opacity: 0.35;
-    z-index: 2;
-  }
-  .gear::after {
-    content: "";
-    position: absolute;
-    top: 30%; left: 30%;
-    width: 40%; height: 40%;
-    background: #080808;
-    border-radius: 50%;
-    box-shadow: inset 0 0 10px #000;
-  }
-  .gear1 { width: 200px; height: 200px; top: -60px; left: -60px; transform: rotate(15deg); }
-  .gear2 { width: 320px; height: 320px; bottom: -120px; right: -100px; transform: rotate(-10deg); opacity: 0.25; }
-  .gear3 { width: 130px; height: 130px; bottom: 18%; left: 4%; transform: rotate(40deg); opacity: 0.2; }
+    /* 齿轮装饰 */
+    .gear {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, #3a3a3a 0%, #0c0c0c 90%);
+      border: 2px solid #2a2a2a;
+      box-shadow: 0 0 20px #000, inset 0 0 15px #000;
+      opacity: 0.3;
+      z-index: 2;
+    }
+    .gear::after {
+      content: "";
+      position: absolute;
+      top: 30%; left: 30%;
+      width: 40%; height: 40%;
+      background: #080808;
+      border-radius: 50%;
+      box-shadow: inset 0 0 10px #000;
+    }
+    .gear1 { width: 220px; height: 220px; top: -70px; left: -70px; transform: rotate(15deg); }
+    .gear2 { width: 340px; height: 340px; bottom: -130px; right: -110px; transform: rotate(-10deg); opacity: 0.2; }
+    .gear3 { width: 150px; height: 150px; bottom: 20%; left: 3%; transform: rotate(40deg); opacity: 0.15; }
 
-  /* 主容器 */
-  .main {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 10;
-    pointer-events: none;
-  }
-  .main > * { pointer-events: auto; }
+    /* 主容器 */
+    .main {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .main > * { pointer-events: auto; }
 
-  /* ---------- 密码锁界面（页面加载即显示）---------- */
-  .lock-panel {
-    position: absolute;
-    /* 横向中线偏上2cm：1cm≈37.8px */
-    top: calc(50% - 2cm - 75px);
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    transition: opacity 1s ease, visibility 1s;
-  }
-  .lock-panel.hidden {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
+    /* ---------- 密码锁界面 ---------- */
+    .lock-panel {
+      position: absolute;
+      top: calc(50% - 2cm - 75px);
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: opacity 1s ease, visibility 1s;
+    }
+    .lock-panel.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
 
-  /* 第一排：四个方框 + Lock 文字（对齐） */
-  .lock-row {
-    display: flex;
-    align-items: center;
-    gap: 1.4rem;
-  }
-  .box-group {
-    display: flex;
-    gap: 1rem;
-  }
-  .password-box {
-    width: 72px;
-    height: 72px;
-    background: linear-gradient(145deg, #2b2b2b, #0c0c0c);
-    border: 3px solid #6e6e6e;
-    border-radius: 6px;
-    box-shadow: 0 0 14px #000, inset 0 0 10px #000, 0 0 0 1px #333;
-    color: #e8e8e8;
-    font-size: 2.6rem;
-    font-weight: 900;
-    text-align: center;
-    line-height: 72px;
-    font-family: 'Courier New', monospace;
-    caret-color: #bbb;
-    text-transform: uppercase;
-    outline: none;
-    text-shadow: 0 0 10px #fff4, 0 0 3px #000;
-    transition: border 0.2s, box-shadow 0.2s;
-  }
-  .password-box:focus {
-    border-color: #c0c0c0;
-    box-shadow: 0 0 24px #fff6, inset 0 0 14px #000, 0 0 0 1px #aaa;
-  }
+    .lock-row {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+    }
+    .box-group {
+      display: flex;
+      gap: 1rem;
+    }
+    .password-box {
+      width: 72px;
+      height: 72px;
+      background: linear-gradient(145deg, #2b2b2b, #0c0c0c);
+      border: 3px solid #6e6e6e;
+      border-radius: 6px;
+      box-shadow: 0 0 14px #000, inset 0 0 10px #000, 0 0 0 1px #333;
+      color: #e8e8e8;
+      font-size: 2.6rem;
+      font-weight: 900;
+      text-align: center;
+      line-height: 72px;
+      font-family: 'Courier New', monospace;
+      caret-color: #bbb;
+      text-transform: uppercase;
+      outline: none;
+      text-shadow: 0 0 10px #fff4, 0 0 3px #000;
+      transition: border 0.2s, box-shadow 0.2s;
+    }
+    .password-box:focus {
+      border-color: #c0c0c0;
+      box-shadow: 0 0 24px #fff6, inset 0 0 14px #000, 0 0 0 1px #aaa;
+    }
 
-  .lock-text {
-    font-size: 3.8rem;
-    font-weight: 700;
-    letter-spacing: 8px;
-    color: #ccc;
-    text-shadow: 0 0 14px #000, 0 0 24px #444, 2px 2px 0 #111;
-    background: linear-gradient(180deg, #e0e0e0, #666);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    filter: drop-shadow(0 0 10px #000);
-  }
+    .lock-text {
+      font-size: 3.8rem;
+      font-weight: 700;
+      letter-spacing: 8px;
+      color: #ccc;
+      text-shadow: 0 0 14px #000, 0 0 24px #444, 2px 2px 0 #111;
+      background: linear-gradient(180deg, #e0e0e0, #666);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 10px #000);
+    }
 
-  /* 第二排：Unlock 按钮（横向中线位置） */
-  .unlock-btn {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    padding: 0.9rem 3.4rem;
-    background: linear-gradient(145deg, #242424, #080808);
-    border: 3px solid #8c8c8c;
-    border-radius: 4px;
-    font-size: 2.4rem;
-    font-weight: bold;
-    letter-spacing: 10px;
-    color: #d0d0d0;
-    text-transform: uppercase;
-    font-family: 'Times New Roman', serif;
-    cursor: pointer;
-    box-shadow: 0 0 25px #000, inset 0 0 14px #000, 0 0 0 1px #333;
-    text-shadow: 0 0 10px #fff4;
-    transition: all 0.2s;
-    z-index: 30;
-  }
-  .unlock-btn:hover {
-    background: #333;
-    border-color: #ddd;
-    color: #fff;
-    box-shadow: 0 0 35px #aaa8, inset 0 0 14px #000;
-  }
+    .unlock-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 0.9rem 3.4rem;
+      background: linear-gradient(145deg, #242424, #080808);
+      border: 3px solid #8c8c8c;
+      border-radius: 4px;
+      font-size: 2.4rem;
+      font-weight: bold;
+      letter-spacing: 10px;
+      color: #d0d0d0;
+      text-transform: uppercase;
+      font-family: 'Cormorant Garamond', serif;
+      cursor: pointer;
+      box-shadow: 0 0 25px #000, inset 0 0 14px #000, 0 0 0 1px #333;
+      text-shadow: 0 0 10px #fff4;
+      transition: all 0.2s;
+      z-index: 30;
+    }
+    .unlock-btn:hover {
+      background: #333;
+      border-color: #ddd;
+      color: #fff;
+      box-shadow: 0 0 35px #aaa8, inset 0 0 14px #000;
+    }
 
-  /* 签名：Guo Shi Ya·Merry Christmas (Unlock下方2cm) */
-  .signature {
-    position: absolute;
-    top: calc(50% + 2cm + 30px);
-    left: 50%;
-    transform: translateX(-50%);
-    white-space: nowrap;
-    font-size: 1.5rem;
-    letter-spacing: 4px;
-    color: #a8a8a8;
-    text-shadow: 0 0 14px #000, 0 0 6px #3a3a3a;
-    font-family: Georgia, serif;
-    opacity: 0;
-    transition: opacity 1s ease 0.3s;
-    pointer-events: none;
-    z-index: 25;
-  }
-  .signature.show { opacity: 1; }
+    /* 签名 */
+    .signature {
+      position: absolute;
+      top: calc(50% + 2cm + 30px);
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      font-size: 1.5rem;
+      letter-spacing: 4px;
+      color: #a8a8a8;
+      text-shadow: 0 0 14px #000, 0 0 6px #3a3a3a;
+      font-family: 'Cormorant Garamond', serif;
+      opacity: 0;
+      transition: opacity 1s ease 0.3s;
+      pointer-events: none;
+      z-index: 25;
+    }
+    .signature.show { opacity: 1; }
 
-  /* ---------- 信纸界面 ---------- */
-  .letter-wrapper {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 82%;
-    max-width: 920px;
-    min-height: 520px;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 1s ease, visibility 1s;
-    pointer-events: none;
-    z-index: 40;
-  }
-  .letter-wrapper.show {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-  }
+    /* ---------- 信纸界面 ---------- */
+    .letter-wrapper {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 82%;
+      max-width: 920px;
+      min-height: 520px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 1s ease, visibility 1s;
+      pointer-events: none;
+      z-index: 40;
+    }
+    .letter-wrapper.show {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
 
-  .letter-paper {
-    position: relative;
-    width: 100%;
-    min-height: 520px;
-    background: #101010;
-    border: 6px double #5e5e5e;
-    box-shadow: 0 0 70px #000, inset 0 0 70px #000000cc, 0 0 0 2px #2b2b2b;
-    padding: 4rem 5rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    background-image:
-      radial-gradient(circle at 20% 30%, #2a2a2a 1px, transparent 1px),
-      radial-gradient(circle at 80% 70%, #2a2a2a 1px, transparent 1px);
-    background-size: 40px 40px;
-  }
-  .letter-paper::before {
-    content: "⚙";
-    position: absolute;
-    font-size: 90px;
-    opacity: 0.08;
-    top: 10px;
-    right: 24px;
-    transform: rotate(20deg);
-    color: #aaa;
-    pointer-events: none;
-  }
-  .letter-paper::after {
-    content: "⚙";
-    position: absolute;
-    font-size: 110px;
-    opacity: 0.08;
-    bottom: 10px;
-    left: 24px;
-    transform: rotate(-15deg);
-    color: #aaa;
-    pointer-events: none;
-  }
+    .letter-paper {
+      position: relative;
+      width: 100%;
+      min-height: 520px;
+      background: #101010;
+      border: 6px double #5e5e5e;
+      box-shadow: 0 0 70px #000, inset 0 0 70px #000000cc, 0 0 0 2px #2b2b2b;
+      padding: 4rem 5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background-image:
+        radial-gradient(circle at 20% 30%, #2a2a2a 1px, transparent 1px),
+        radial-gradient(circle at 80% 70%, #2a2a2a 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .letter-paper::before {
+      content: "⚙";
+      position: absolute;
+      font-size: 90px;
+      opacity: 0.08;
+      top: 10px;
+      right: 24px;
+      transform: rotate(20deg);
+      color: #aaa;
+      pointer-events: none;
+    }
+    .letter-paper::after {
+      content: "⚙";
+      position: absolute;
+      font-size: 110px;
+      opacity: 0.08;
+      bottom: 10px;
+      left: 24px;
+      transform: rotate(-15deg);
+      color: #aaa;
+      pointer-events: none;
+    }
 
-  .letter-text {
-    font-size: 1.9rem;
-    line-height: 3.2rem;
-    text-align: center;
-    color: #d8d8d8;
-    font-family: 'Times New Roman', Georgia, serif;
-    text-shadow: 0 0 10px #000, 0 0 20px #2a2a2a;
-    letter-spacing: 2px;
-    z-index: 2;
-    width: 100%;
-  }
-  .letter-text span { display: block; }
+    .letter-text {
+      font-size: 1.9rem;
+      line-height: 3.2rem;
+      text-align: center;
+      color: #d8d8d8;
+      font-family: 'Cormorant Garamond', serif;
+      text-shadow: 0 0 10px #000, 0 0 20px #2a2a2a;
+      letter-spacing: 2px;
+      z-index: 2;
+      width: 100%;
+    }
+    .letter-text span { display: block; }
 
-  /* 羽毛笔 + 十字光芒 */
-  .quill-container {
-    position: absolute;
-    right: -44px;
-    bottom: 32px;
-    width: 190px;
-    height: 300px;
-    pointer-events: none;
-    z-index: 50;
-  }
-  .quill {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 280"><path d="M150,20 Q120,60 100,120 Q85,170 70,220 L60,250 L55,270 L70,260 L85,230 Q95,190 110,140 Q125,85 150,20 Z" fill="%23808080" opacity="0.55" stroke="%23333" stroke-width="2"/><path d="M70,240 Q60,260 50,270 L55,270 L65,250 Z" fill="%23aaaaaa" opacity="0.45"/><circle cx="55" cy="270" r="5" fill="%23ffffff" opacity="0.95" filter="url(%23glow)"/></svg>');
-    background-size: contain;
-    background-repeat: no-repeat;
-    filter: drop-shadow(0 0 14px #aaa8);
-    transform: rotate(15deg);
-    top: 10px;
-    right: 10px;
-  }
+    /* 羽毛笔 + 十字光芒 */
+    .quill-container {
+      position: absolute;
+      right: -44px;
+      bottom: 32px;
+      width: 190px;
+      height: 300px;
+      pointer-events: none;
+      z-index: 50;
+    }
+    .quill {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 280"><path d="M150,20 Q120,60 100,120 Q85,170 70,220 L60,250 L55,270 L70,260 L85,230 Q95,190 110,140 Q125,85 150,20 Z" fill="%23808080" opacity="0.55" stroke="%23333" stroke-width="2"/><path d="M70,240 Q60,260 50,270 L55,270 L65,250 Z" fill="%23aaaaaa" opacity="0.45"/><circle cx="55" cy="270" r="5" fill="%23ffffff" opacity="0.95" filter="url(%23glow)"/></svg>');
+      background-size: contain;
+      background-repeat: no-repeat;
+      filter: drop-shadow(0 0 14px #aaa8);
+      transform: rotate(15deg);
+      top: 10px;
+      right: 10px;
+    }
 
-  .cross-star {
-    position: absolute;
-    bottom: 10px;
-    left: 10px;
-    width: 46px;
-    height: 46px;
-    cursor: pointer;
-    z-index: 60;
-    pointer-events: auto;
-    transition: filter 0.2s;
-  }
-  .cross-star::before,
-  .cross-star::after {
-    content: "";
-    position: absolute;
-    background: #fff;
-    box-shadow: 0 0 18px #fff, 0 0 36px #aaa;
-    border-radius: 2px;
-  }
-  .cross-star::before {
-    top: 50%; left: 0;
-    width: 100%; height: 4px;
-    transform: translateY(-50%);
-  }
-  .cross-star::after {
-    left: 50%; top: 0;
-    width: 4px; height: 100%;
-    transform: translateX(-50%);
-  }
-  .cross-star:hover { filter: brightness(1.6) drop-shadow(0 0 22px #fff); }
+    .cross-star {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      width: 46px;
+      height: 46px;
+      cursor: pointer;
+      z-index: 60;
+      pointer-events: auto;
+      transition: filter 0.2s;
+    }
+    .cross-star::before,
+    .cross-star::after {
+      content: "";
+      position: absolute;
+      background: #fff;
+      box-shadow: 0 0 18px #fff, 0 0 36px #aaa;
+      border-radius: 2px;
+    }
+    .cross-star::before {
+      top: 50%; left: 0;
+      width: 100%; height: 4px;
+      transform: translateY(-50%);
+    }
+    .cross-star::after {
+      left: 50%; top: 0;
+      width: 4px; height: 100%;
+      transform: translateX(-50%);
+    }
+    .cross-star:hover { filter: brightness(1.6) drop-shadow(0 0 22px #fff); }
 
-  /* 粒子画布 */
-  #treeCanvas {
-    position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100vh;
-    pointer-events: none;
-    z-index: 100;
-    opacity: 0;
-    transition: opacity 0.8s;
-  }
-  #treeCanvas.active {
-    opacity: 1;
-    pointer-events: auto;
-  }
+    /* ---------- 圣诞树画布 ---------- */
+    #treeCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 100;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    #treeCanvas.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
 
-  /* 小屏适配 */
-  @media (max-width: 700px) {
-    .lock-text { font-size: 2.6rem; }
-    .password-box { width: 56px; height: 56px; font-size: 2rem; line-height: 56px; }
-    .unlock-btn { font-size: 1.8rem; padding: 0.7rem 2rem; letter-spacing: 6px; }
-    .letter-text { font-size: 1.3rem; line-height: 2.3rem; }
-    .letter-paper { padding: 2rem 2rem; }
-    .quill-container { right: -16px; width: 130px; height: 210px; }
-    .signature { font-size: 1.1rem; top: calc(50% + 2cm + 20px); }
-  }
-</style>
+    /* 顶部标题 & 底部文字 */
+    .tree-ui {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 1.5rem;
+      opacity: 0;
+      transition: opacity 1.5s ease 0.5s;
+    }
+    .tree-ui.show {
+      opacity: 1;
+    }
+
+    .merry-christmas {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.2rem;
+      font-weight: 500;
+      letter-spacing: 6px;
+      color: #e8d8a8; /* 淡金色 */
+      text-shadow: 0 0 20px #ffd98c66, 0 0 40px #ffb34744;
+      text-align: center;
+      line-height: 1.2;
+      margin-top: 0.5rem;
+    }
+
+    .to-gsy {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      letter-spacing: 2px;
+      color: #d0d0d0; /* 银白色 */
+      text-shadow: 0 0 10px #fff3;
+      text-align: center;
+      margin-top: -0.5rem;
+    }
+
+    .signature-fyx {
+      position: absolute;
+      right: 2.5rem;
+      bottom: 3.5rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      letter-spacing: 2px;
+      color: #d8d8d8;
+      text-shadow: 0 0 10px #fff3;
+    }
+
+    .hint-text {
+      position: absolute;
+      bottom: 1.2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      color: #888;
+      text-shadow: 0 0 8px #000;
+      white-space: nowrap;
+    }
+
+    /* 雪花画布 */
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 105;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+    }
+    #snowCanvas.active {
+      opacity: 1;
+    }
+
+    /* 移动端适配 */
+    @media (max-width: 700px) {
+      .lock-text { font-size: 2.6rem; }
+      .password-box { width: 56px; height: 56px; font-size: 2rem; line-height: 56px; }
+      .unlock-btn { font-size: 1.8rem; padding: 0.7rem 2rem; letter-spacing: 6px; }
+      .letter-text { font-size: 1.3rem; line-height: 2.3rem; }
+      .letter-paper { padding: 2rem 2rem; }
+      .quill-container { right: -16px; width: 130px; height: 210px; }
+      .signature { font-size: 1.1rem; top: calc(50% + 2cm + 20px); }
+      .merry-christmas { font-size: 2.2rem; letter-spacing: 4px; }
+      .to-gsy { font-size: 1rem; }
+      .signature-fyx { right: 1.2rem; bottom: 3rem; font-size: 1.1rem; }
+      .hint-text { font-size: 0.75rem; }
+    }
+  </style>
 </head>
 <body>
-<div class="scene">
-  <div class="gear gear1"></div>
-  <div class="gear gear2"></div>
-  <div class="gear gear3"></div>
+  <div class="scene">
+    <div class="gear gear1"></div>
+    <div class="gear gear2"></div>
+    <div class="gear gear3"></div>
 
-  <div class="main">
-    <!-- 密码锁面板：页面加载即显示 -->
-    <div class="lock-panel" id="lockPanel">
-      <div class="lock-row">
-        <div class="box-group" id="boxGroup">
-          <input type="text" maxlength="1" class="password-box" id="box1" autofocus>
-          <input type="text" maxlength="1" class="password-box" id="box2">
-          <input type="text" maxlength="1" class="password-box" id="box3">
-          <input type="text" maxlength="1" class="password-box" id="box4">
+    <div class="main">
+      <!-- 密码锁 -->
+      <div class="lock-panel" id="lockPanel">
+        <div class="lock-row">
+          <div class="box-group" id="boxGroup">
+            <input type="text" maxlength="1" class="password-box" id="box1" autofocus>
+            <input type="text" maxlength="1" class="password-box" id="box2">
+            <input type="text" maxlength="1" class="password-box" id="box3">
+            <input type="text" maxlength="1" class="password-box" id="box4">
+          </div>
+          <div class="lock-text">Lock</div>
         </div>
-        <div class="lock-text">Lock</div>
       </div>
-    </div>
 
-    <!-- 解锁按钮（横向中线） -->
-    <button class="unlock-btn" id="unlockBtn">Unlock</button>
+      <button class="unlock-btn" id="unlockBtn">Unlock</button>
 
-    <!-- 签名（Unlock下方2cm） -->
-    <div class="signature" id="signature">Guo Shi Ya·Merry Christmas</div>
+      <div class="signature" id="signature">Guo Shi Ya·Merry Christmas</div>
 
-    <!-- 信纸界面（初始隐藏） -->
-    <div class="letter-wrapper" id="letterWrapper">
-      <div class="letter-paper">
-        <div class="letter-text" id="letterText">
-          <span>齿轮咬合，</span>
-          <span>大本钟的钟声穿透了雾都的夜。</span>
-          <span>那些散落在时间里的微尘，</span>
-          <span>终会拼凑成你眼前的星光。</span>
-        </div>
-        <div class="quill-container">
-          <div class="quill"></div>
-          <div class="cross-star" id="crossStar"></div>
+      <!-- 信纸 -->
+      <div class="letter-wrapper" id="letterWrapper">
+        <div class="letter-paper">
+          <div class="letter-text" id="letterText">
+            <span>齿轮咬合，</span>
+            <span>大本钟的钟声穿透了雾都的夜。</span>
+            <span>那些散落在时间里的微尘，</span>
+            <span>终会拼凑成你眼前的星光。</span>
+          </div>
+          <div class="quill-container">
+            <div class="quill"></div>
+            <div class="cross-star" id="crossStar"></div>
+          </div>
         </div>
       </div>
     </div>
   </div>
-</div>
 
-<canvas id="treeCanvas"></canvas>
+  <!-- 雪花 & 圣诞树画布 -->
+  <canvas id="snowCanvas"></canvas>
+  <canvas id="treeCanvas"></canvas>
 
-<script>
-(function() {
-  // ========== 密码输入逻辑 ==========
-  const box1 = document.getElementById('box1');
-  const box2 = document.getElementById('box2');
-  const box3 = document.getElementById('box3');
-  const box4 = document.getElementById('box4');
-  const boxes = [box1, box2, box3, box4];
-  const unlockBtn = document.getElementById('unlockBtn');
-  const lockPanel = document.getElementById('lockPanel');
-  const signature = document.getElementById('signature');
-  const letterWrapper = document.getElementById('letterWrapper');
-  const crossStar = document.getElementById('crossStar');
-  const treeCanvas = document.getElementById('treeCanvas');
-  const ctx = treeCanvas.getContext('2d');
+  <!-- 3D 圣诞树 UI -->
+  <div class="tree-ui" id="treeUI">
+    <div>
+      <div class="merry-christmas">Merry Christmas</div>
+      <div class="to-gsy">To:<br>Gsy</div>
+    </div>
+    <div class="signature-fyx">--Fyx</div>
+    <div class="hint-text">滑动屏幕旋转圣诞树 · 点击画面重播动画</div>
+  </div>
 
-  let isUnlocked = false;
-  const CORRECT = ['S', 'h', 'e', 'r'];
+  <script>
+    (function() {
+      // ========== 密码输入 ==========
+      const box1 = document.getElementById('box1');
+      const box2 = document.getElementById('box2');
+      const box3 = document.getElementById('box3');
+      const box4 = document.getElementById('box4');
+      const boxes = [box1, box2, box3, box4];
+      const unlockBtn = document.getElementById('unlockBtn');
+      const lockPanel = document.getElementById('lockPanel');
+      const signature = document.getElementById('signature');
+      const letterWrapper = document.getElementById('letterWrapper');
+      const crossStar = document.getElementById('crossStar');
 
-  boxes.forEach((box, idx) => {
-    box.addEventListener('input', (e) => {
-      if (box.value.length > 1) box.value = box.value.slice(0, 1);
-      if (box.value.length === 1 && idx < boxes.length - 1) {
-        boxes[idx + 1].focus();
-      }
-    });
-    box.addEventListener('keydown', (e) => {
-      if (e.key === 'Backspace' && box.value.length === 0 && idx > 0) {
-        boxes[idx - 1].focus();
-      }
-      if (e.key === 'Enter') unlockBtn.click();
-    });
-  });
+      let isUnlocked = false;
+      const CORRECT = ['S', 'h', 'e', 'r'];
 
-  function checkPassword() {
-    if (isUnlocked) return;
-    const vals = boxes.map(b => b.value);
-    if (vals[0] === CORRECT[0] && vals[1] === CORRECT[1] &&
-        vals[2] === CORRECT[2] && vals[3] === CORRECT[3]) {
-      isUnlocked = true;
-      // 1秒隐去密码界面
-      lockPanel.classList.add('hidden');
-      setTimeout(() => {
-        letterWrapper.classList.add('show');
-        signature.classList.add('show');
-      }, 1000);
-      boxes.forEach(b => b.value = '');
-    } else {
-      lockPanel.style.transition = 'transform 0.05s';
-      lockPanel.style.transform = 'translateX(-50%) translateX(10px)';
-      setTimeout(() => { lockPanel.style.transform = 'translateX(-50%) translateX(-10px)'; }, 50);
-      setTimeout(() => {
-        lockPanel.style.transform = 'translateX(-50%) translateX(0)';
-        lockPanel.style.transition = '';
-      }, 100);
-      boxes.forEach(b => b.value = '');
-      box1.focus();
-    }
-  }
-  unlockBtn.addEventListener('click', checkPassword);
+      boxes.forEach((box, idx) => {
+        box.addEventListener('input', (e) => {
+          if (box.value.length > 1) box.value = box.value.slice(0, 1);
+          if (box.value.length === 1 && idx < boxes.length - 1) {
+            boxes[idx + 1].focus();
+          }
+        });
+        box.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && box.value.length === 0 && idx > 0) {
+            boxes[idx - 1].focus();
+          }
+          if (e.key === 'Enter') unlockBtn.click();
+        });
+      });
 
-  // ========== 粒子圣诞树 ==========
-  const canvas = treeCanvas;
-  let width, height;
-  let centerX, topY, baseY, coneRadius;
-
-  let particles = [];
-  const MAX_PARTICLES = 9000;
-  const EMIT_RATE = 400;
-
-  let starOpacity = 0;
-  let starSize = 0;
-  let starAppeared = false;
-  const STAR_SIZE_CM = 1.5;
-  const PX_PER_CM = 37.8;
-
-  let startTime = 0;
-  let animationId = null;
-  let isAnimating = false;
-  let lastEmitTime = 0;
-  let treeAnimationActive = false;
-
-  function resizeCanvas() {
-    width = window.innerWidth;
-    height = window.innerHeight;
-    canvas.width = width;
-    canvas.height = height;
-
-    centerX = width * 0.5;
-    topY = height * 0.10;
-    baseY = height * 0.88;
-    coneRadius = Math.min(width, height) * 0.30;
-    if (coneRadius > 320) coneRadius = 320;
-    if (coneRadius < 140) coneRadius = 140;
-  }
-  window.addEventListener('resize', () => {
-    resizeCanvas();
-    if (isAnimating) startTreeAnimation();
-  });
-  resizeCanvas();
-
-  function createParticle() {
-    return {
-      t: 0,
-      speed: (0.2 + Math.random() * 0.25) * 0.008,
-      angleOffset: Math.random() * Math.PI * 2,
-      size: 1.2 + Math.random() * 1.4,
-      brightness: 0.6 + Math.random() * 0.4
-    };
-  }
-
-  function resetAnimation() {
-    if (animationId) cancelAnimationFrame(animationId);
-    animationId = null;
-    particles = [];
-    starOpacity = 0;
-    starSize = 0;
-    starAppeared = false;
-    isAnimating = false;
-    treeAnimationActive = false;
-    ctx.clearRect(0, 0, width, height);
-  }
-
-  function drawStar(cx, cy, innerR, outerR, opacity) {
-    const points = 5;
-    ctx.beginPath();
-    for (let i = 0; i < points * 2; i++) {
-      const r = i % 2 === 0 ? outerR : innerR;
-      const a = (i * Math.PI) / points - Math.PI / 2;
-      const x = cx + Math.cos(a) * r;
-      const y = cy + Math.sin(a) * r;
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.closePath();
-    ctx.fillStyle = `rgba(255,255,255,${opacity})`;
-    ctx.shadowColor = '#fff';
-    ctx.shadowBlur = 34;
-    ctx.fill();
-    ctx.shadowBlur = 18;
-    ctx.fillStyle = `rgba(255,255,255,${opacity * 0.9})`;
-    ctx.fill();
-    ctx.shadowBlur = 0;
-  }
-
-  function startTreeAnimation() {
-    resetAnimation();
-    resizeCanvas();
-    treeCanvas.classList.add('active');
-    startTime = performance.now();
-    lastEmitTime = startTime;
-    isAnimating = true;
-    treeAnimationActive = true;
-
-    for (let i = 0; i < 400; i++) particles.push(createParticle());
-
-    function draw(now) {
-      if (!isAnimating) return;
-      const elapsed = (now - startTime) / 1000;
-      ctx.clearRect(0, 0, width, height);
-
-      const emitCount = Math.floor((now - lastEmitTime) * EMIT_RATE / 1000);
-      for (let i = 0; i < emitCount && particles.length < MAX_PARTICLES; i++) {
-        particles.push(createParticle());
-      }
-      if (emitCount > 0) lastEmitTime = now;
-
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.t += p.speed;
-        if (p.t >= 1.0) {
-          particles.splice(i, 1);
-          continue;
+      function checkPassword() {
+        if (isUnlocked) return;
+        const vals = boxes.map(b => b.value);
+        if (vals[0] === CORRECT[0] && vals[1] === CORRECT[1] &&
+            vals[2] === CORRECT[2] && vals[3] === CORRECT[3]) {
+          isUnlocked = true;
+          lockPanel.classList.add('hidden');
+          setTimeout(() => {
+            letterWrapper.classList.add('show');
+            signature.classList.add('show');
+          }, 1000);
+          boxes.forEach(b => b.value = '');
+        } else {
+          lockPanel.style.transition = 'transform 0.05s';
+          lockPanel.style.transform = 'translateX(-50%) translateX(10px)';
+          setTimeout(() => { lockPanel.style.transform = 'translateX(-50%) translateX(-10px)'; }, 50);
+          setTimeout(() => {
+            lockPanel.style.transform = 'translateX(-50%) translateX(0)';
+            lockPanel.style.transition = '';
+          }, 100);
+          boxes.forEach(b => b.value = '');
+          box1.focus();
         }
+      }
+      unlockBtn.addEventListener('click', checkPassword);
 
-        const theta = p.angleOffset + p.t * Math.PI * 6.5;
-        const radius = coneRadius * (1 - p.t) * (0.9 + 0.2 * Math.sin(p.t * 12));
-        const y = baseY - (baseY - topY) * p.t;
-        const x = centerX + Math.cos(theta) * radius;
+      // ========== 雪花效果 ==========
+      const snowCanvas = document.getElementById('snowCanvas');
+      const snowCtx = snowCanvas.getContext('2d');
+      let snowWidth, snowHeight;
+      let snowflakes = [];
 
-        const alpha = 0.5 + 0.5 * Math.sin(now * 0.008 + p.angleOffset);
+      function initSnow() {
+        snowWidth = window.innerWidth;
+        snowHeight = window.innerHeight;
+        snowCanvas.width = snowWidth;
+        snowCanvas.height = snowHeight;
+        snowflakes = [];
+        const count = Math.floor(snowWidth * snowHeight / 12000);
+        for (let i = 0; i < count; i++) {
+          snowflakes.push({
+            x: Math.random() * snowWidth,
+            y: Math.random() * snowHeight,
+            r: Math.random() * 2.5 + 0.8,
+            speed: Math.random() * 1.2 + 0.4,
+            drift: (Math.random() - 0.5) * 0.6,
+            alpha: Math.random() * 0.5 + 0.3
+          });
+        }
+      }
+
+      function drawSnow() {
+        if (!snowCanvas.classList.contains('active')) return;
+        snowCtx.clearRect(0, 0, snowWidth, snowHeight);
+        snowflakes.forEach(f => {
+          snowCtx.beginPath();
+          snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          snowCtx.fillStyle = `rgba(255,255,255,${f.alpha})`;
+          snowCtx.shadowColor = '#fff';
+          snowCtx.shadowBlur = 5;
+          snowCtx.fill();
+          snowCtx.shadowBlur = 0;
+
+          f.y += f.speed;
+          f.x += f.drift;
+          if (f.y > snowHeight + 10) {
+            f.y = -10;
+            f.x = Math.random() * snowWidth;
+          }
+          if (f.x > snowWidth + 10) f.x = -10;
+          if (f.x < -10) f.x = snowWidth + 10;
+        });
+        requestAnimationFrame(drawSnow);
+      }
+
+      window.addEventListener('resize', initSnow);
+      initSnow();
+
+      // ========== 3D 粒子圣诞树 ==========
+      const canvas = document.getElementById('treeCanvas');
+      const ctx = canvas.getContext('2d');
+      let width, height;
+      let centerX, centerY;
+      let rotationY = 0;
+      let targetRotationY = 0;
+      let isDragging = false;
+      let lastMouseX = 0;
+      let autoRotate = true;
+
+      // 粒子系统参数
+      const TREE_PARTICLES = 4500;
+      const GOLD_PARTICLES = 1200;
+      let treeParticles = [];
+      let goldParticles = [];
+      let starAngle = 0;
+      let animStartTime = 0;
+      let isAnimating = false;
+      let animationId = null;
+      let introProgress = 0;
+
+      // 树参数
+      const TREE_HEIGHT = 0.75; // 屏幕高度比例
+      const TREE_RADIUS = 0.28; // 屏幕宽度比例
+      const BOTTOM_Y = 0.9;
+      const TOP_Y = 0.12;
+
+      // 粒子形状参数
+      function resizeTreeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+        centerX = width * 0.5;
+        centerY = height * 0.5;
+      }
+      window.addEventListener('resize', () => {
+        resizeTreeCanvas();
+        if (isAnimating) startTreeAnimation();
+      });
+      resizeTreeCanvas();
+
+      // 生成树粒子
+      function generateTreeParticles() {
+        treeParticles = [];
+        const treeH = height * TREE_HEIGHT;
+        const treeR = Math.min(width, height) * TREE_RADIUS;
+        const baseY = height * BOTTOM_Y;
+        const topY = height * TOP_Y;
+        const actualH = baseY - topY;
+
+        for (let i = 0; i < TREE_PARTICLES; i++) {
+          const t = Math.random(); // 0 底部 1 顶部
+          const y = baseY - actualH * t;
+          const maxR = treeR * (1 - t);
+          const r = maxR * Math.sqrt(Math.random()) * 0.95;
+          const angle = Math.random() * Math.PI * 2;
+          treeParticles.push({
+            t: t,
+            baseR: r,
+            angle: angle,
+            size: 1.2 + Math.random() * 2.0,
+            brightness: 0.4 + Math.random() * 0.6,
+            speed: 0.2 + Math.random() * 0.4
+          });
+        }
+      }
+
+      // 生成金色螺旋粒子
+      function generateGoldParticles() {
+        goldParticles = [];
+        const treeH = height * TREE_HEIGHT;
+        const baseY = height * BOTTOM_Y;
+        const topY = height * TOP_Y;
+        const actualH = baseY - topY;
+        const treeR = Math.min(width, height) * TREE_RADIUS;
+
+        for (let i = 0; i < GOLD_PARTICLES; i++) {
+          const t = Math.random();
+          const turns = 2.5 + Math.random() * 2; // 多圈交错
+          const angleOffset = Math.random() * Math.PI * 2;
+          const radiusFactor = 0.9 + Math.random() * 0.3;
+          goldParticles.push({
+            t: t,
+            angleOffset: angleOffset,
+            turns: turns,
+            radiusFactor: radiusFactor,
+            size: 1.0 + Math.random() * 1.8,
+            brightness: 0.7 + Math.random() * 0.3,
+            speed: 0.15 + Math.random() * 0.3
+          });
+        }
+      }
+
+      // 投影函数：3D点 -> 2D屏幕
+      function project3D(x, y, z) {
+        // 简单透视投影
+        const rotY = rotationY;
+        const cosY = Math.cos(rotY);
+        const sinY = Math.sin(rotY);
+        // 绕Y轴旋转
+        const rx = x * cosY - z * sinY;
+        const rz = x * sinY + z * cosY;
+
+        // 透视
+        const fov = 800;
+        const cameraZ = 900;
+        const scale = fov / (cameraZ + rz);
+        const sx = centerX + rx * scale;
+        const sy = centerY + y * scale;
+        return { x: sx, y: sy, scale: scale, z: rz };
+      }
+
+      // 绘制星星（平面淡金色，自旋转）
+      function drawStar(cx, cy, size, angle, alpha) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(angle);
         ctx.beginPath();
-        ctx.arc(x, y, p.size * (1 - p.t * 0.3), 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(230,230,230,${alpha})`;
-        ctx.shadowColor = '#fff';
-        ctx.shadowBlur = 9;
+        const points = 5;
+        const innerR = size * 0.4;
+        const outerR = size;
+        for (let i = 0; i < points * 2; i++) {
+          const r = i % 2 === 0 ? outerR : innerR;
+          const a = (i * Math.PI) / points - Math.PI / 2;
+          const x = Math.cos(a) * r;
+          const y = Math.sin(a) * r;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        // 淡金色
+        const grad = ctx.createRadialGradient(0, 0, size * 0.2, 0, 0, size * 1.2);
+        grad.addColorStop(0, `rgba(255, 240, 180, ${alpha})`);
+        grad.addColorStop(0.6, `rgba(230, 200, 100, ${alpha * 0.8})`);
+        grad.addColorStop(1, `rgba(180, 140, 50, ${alpha * 0.5})`);
+        ctx.fillStyle = grad;
+        ctx.shadowColor = '#ffd98c';
+        ctx.shadowBlur = 30;
+        ctx.fill();
+        ctx.shadowBlur = 15;
+        ctx.fillStyle = `rgba(255, 245, 200, ${alpha * 0.6})`;
         ctx.fill();
         ctx.shadowBlur = 0;
+        ctx.restore();
       }
 
-      if (!starAppeared && (elapsed > 4.5 || particles.length < MAX_PARTICLES * 0.35)) {
-        starAppeared = true;
-      }
-      if (starAppeared) {
-        starOpacity = Math.min(1, starOpacity + 0.02);
-        starSize = Math.min(1, starSize + 0.02);
-      }
-      if (starOpacity > 0.01) {
-        const starRadius = STAR_SIZE_CM * PX_PER_CM * starSize;
-        drawStar(centerX, topY, starRadius * 0.82, starRadius, starOpacity);
-      }
+      // 动画主循环
+      function animate(now) {
+        if (!isAnimating) return;
 
-      if (isAnimating) animationId = requestAnimationFrame(draw);
-    }
-    animationId = requestAnimationFrame(draw);
-  }
+        const elapsed = (now - animStartTime) / 1000;
+        // 开场动画：0-2秒缓慢飞入旋转
+        const introDuration = 2.0;
+        if (elapsed < introDuration) {
+          introProgress = Math.min(1, elapsed / introDuration);
+          // 缓慢加速旋转
+          rotationY += 0.008 * (1 - introProgress * 0.3);
+        } else {
+          introProgress = 1;
+          if (autoRotate && !isDragging) {
+            rotationY += 0.005;
+          }
+        }
 
-  crossStar.addEventListener('click', (e) => {
-    e.stopPropagation();
-    letterWrapper.classList.remove('show');
-    signature.classList.remove('show');
-    startTreeAnimation();
-  });
+        // 平滑旋转到目标
+        rotationY += (targetRotationY - rotationY) * 0.05;
 
-  treeCanvas.addEventListener('click', () => {
-    if (treeAnimationActive) startTreeAnimation();
-  });
+        // 清空画布
+        ctx.clearRect(0, 0, width, height);
 
-  resetAnimation();
-})();
-</script>
-</body>
-</html>
+        const treeH = height * TREE_HEIGHT;
+        const treeR = Math.min(width, height) * TREE_RADIUS;
+        const baseY = height * BOTTOM_Y;
+        const topY = height * TOP_Y;
+        const actualH = baseY - topY;
+
+        // 绘制树粒子
+        treeParticles.forEach(p => {
+          const y3d = baseY - actualH * p.t;
+          const angle = p.angle + rotationY * (0.8 + p.t * 0.4);
+          const x3d = Math.cos(angle) * p.baseR;
+          const z3d = Math.sin(angle) * p.baseR;
+
+          // 粒子从底部到顶部的流动感（沿螺旋上升）
+          const flowOffset = Math.sin(elapsed * 2 + p.angle * 3) * 0.02;
+          const projected = project3D(x3d, (y3d - centerY) + flowOffset * height, z3d);
+
+          // 根据深度调整透明度和大小
+          const depthAlpha = Math.max(0.3, Math.min(1, (projected.z + 300) / 600));
+          const finalAlpha = depthAlpha * p.brightness;
+
+          // 圣诞树主色调：深绿/墨绿/银白
+          const greenHue = 120 + Math.sin(p.angle) * 20;
+          const r = Math.floor(30 + p.brightness * 40);
+          const g = Math.floor(80 + p.brightness * 100);
+          const b = Math.floor(40 + p.brightness * 50);
+
+          ctx.beginPath();
+          ctx.arc(projected.x, projected.y, p.size * projected.scale * 0.8, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${finalAlpha})`;
+          ctx.shadowColor = `rgba(150, 255, 150, ${finalAlpha * 0.5})`;
+          ctx.shadowBlur = 6;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        });
+
+        // 绘制金色螺旋粒子（两条）
+        goldParticles.forEach(p => {
+          const t = p.t;
+          const y3d = baseY - actualH * t;
+          const angle = p.angleOffset + rotationY + t * Math.PI * 2 * p.turns;
+          const r = treeR * (1 - t) * p.radiusFactor;
+          const x3d = Math.cos(angle) * r;
+          const z3d = Math.sin(angle) * r;
+
+          const projected = project3D(x3d, y3d - centerY, z3d);
+          const depthAlpha = Math.max(0.4, Math.min(1, (projected.z + 300) / 600));
+          const alpha = depthAlpha * p.brightness * (0.6 + 0.4 * Math.sin(elapsed * 3 + p.angleOffset));
+
+          ctx.beginPath();
+          ctx.arc(projected.x, projected.y, p.size * projected.scale * 0.9, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 220, 120, ${alpha})`;
+          ctx.shadowColor = '#ffcc55';
+          ctx.shadowBlur = 10;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        });
+
+        // 绘制顶部星星
+        const topProjected = project3D(0, topY - centerY, 0);
+        const star
