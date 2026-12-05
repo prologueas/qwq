@@ -73,10 +73,10 @@
   }
   .main > * { pointer-events: auto; }
 
-  /* ---------- 密码锁界面 ---------- */
+  /* ---------- 密码锁界面（页面加载即显示）---------- */
   .lock-panel {
     position: absolute;
-    /* 横向中线偏上2cm：通过 top 计算，1cm≈37.8px */
+    /* 横向中线偏上2cm：1cm≈37.8px */
     top: calc(50% - 2cm - 75px);
     left: 50%;
     transform: translateX(-50%);
@@ -91,12 +91,11 @@
     pointer-events: none;
   }
 
-  /* 第一排：四个方框 + Lock文字（对齐） */
+  /* 第一排：四个方框 + Lock 文字（对齐） */
   .lock-row {
     display: flex;
     align-items: center;
     gap: 1.4rem;
-    margin-bottom: 0;
   }
   .box-group {
     display: flex;
@@ -171,7 +170,7 @@
   /* 签名：Guo Shi Ya·Merry Christmas (Unlock下方2cm) */
   .signature {
     position: absolute;
-    top: calc(50% + 2cm + 30px); /* 横向中线 + 2cm + 按钮半高余量 */
+    top: calc(50% + 2cm + 30px);
     left: 50%;
     transform: translateX(-50%);
     white-space: nowrap;
@@ -350,9 +349,8 @@
   <div class="gear gear3"></div>
 
   <div class="main">
-    <!-- 密码锁面板 -->
+    <!-- 密码锁面板：页面加载即显示 -->
     <div class="lock-panel" id="lockPanel">
-      <!-- 第一排：四个方框 + Lock -->
       <div class="lock-row">
         <div class="box-group" id="boxGroup">
           <input type="text" maxlength="1" class="password-box" id="box1" autofocus>
@@ -370,7 +368,7 @@
     <!-- 签名（Unlock下方2cm） -->
     <div class="signature" id="signature">Guo Shi Ya·Merry Christmas</div>
 
-    <!-- 信纸界面 -->
+    <!-- 信纸界面（初始隐藏） -->
     <div class="letter-wrapper" id="letterWrapper">
       <div class="letter-paper">
         <div class="letter-text" id="letterText">
@@ -438,7 +436,6 @@
       }, 1000);
       boxes.forEach(b => b.value = '');
     } else {
-      // 错误震动
       lockPanel.style.transition = 'transform 0.05s';
       lockPanel.style.transform = 'translateX(-50%) translateX(10px)';
       setTimeout(() => { lockPanel.style.transform = 'translateX(-50%) translateX(-10px)'; }, 50);
@@ -459,13 +456,13 @@
 
   let particles = [];
   const MAX_PARTICLES = 9000;
-  const EMIT_RATE = 400; // 粒子发射速率
+  const EMIT_RATE = 400;
 
   let starOpacity = 0;
   let starSize = 0;
   let starAppeared = false;
   const STAR_SIZE_CM = 1.5;
-  const PX_PER_CM = 37.8; // 1cm ≈ 37.8px
+  const PX_PER_CM = 37.8;
 
   let startTime = 0;
   let animationId = null;
@@ -488,7 +485,7 @@
   }
   window.addEventListener('resize', () => {
     resizeCanvas();
-    if (isAnimating) startTreeAnimation(); // 简单重播
+    if (isAnimating) startTreeAnimation();
   });
   resizeCanvas();
 
@@ -552,14 +549,12 @@
       const elapsed = (now - startTime) / 1000;
       ctx.clearRect(0, 0, width, height);
 
-      // 发射新粒子
       const emitCount = Math.floor((now - lastEmitTime) * EMIT_RATE / 1000);
       for (let i = 0; i < emitCount && particles.length < MAX_PARTICLES; i++) {
         particles.push(createParticle());
       }
       if (emitCount > 0) lastEmitTime = now;
 
-      // 更新绘制
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.t += p.speed;
@@ -583,7 +578,6 @@
         ctx.shadowBlur = 0;
       }
 
-      // 星星出现条件
       if (!starAppeared && (elapsed > 4.5 || particles.length < MAX_PARTICLES * 0.35)) {
         starAppeared = true;
       }
@@ -601,7 +595,6 @@
     animationId = requestAnimationFrame(draw);
   }
 
-  // 点击十字光芒
   crossStar.addEventListener('click', (e) => {
     e.stopPropagation();
     letterWrapper.classList.remove('show');
@@ -609,7 +602,6 @@
     startTreeAnimation();
   });
 
-  // 点击画布重播
   treeCanvas.addEventListener('click', () => {
     if (treeAnimationActive) startTreeAnimation();
   });
