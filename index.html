@@ -2,18 +2,16 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Guo Shi Ya · Merry Christmas</title>
 <style>
   :root {
-    --bg: #0b0b0d;
-    --panel: #141416;
-    --line: #2a2a2e;
-    --gold: #c9a96e;
-    --gold-dim: #8a7448;
-    --text: #d8d3c8;
-    --muted: #7a756c;
-    --red: #6e1f1f;
+    --bg: #050505;
+    --panel: #111;
+    --line: #333;
+    --text: #e0e0e0;
+    --muted: #888;
+    --white: #fff;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -23,514 +21,447 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background:
-      radial-gradient(ellipse at 50% 0%, #1a1712 0%, transparent 55%),
-      radial-gradient(ellipse at 50% 100%, #120f0c 0%, transparent 60%),
-      var(--bg);
-    font-family: "Georgia", "Times New Roman", "Songti SC", serif;
+    background: var(--bg);
     color: var(--text);
-    padding: 24px;
+    font-family: "Georgia", serif;
     overflow: hidden;
     position: relative;
+    transition: background 1.5s ease;
   }
 
-  /* 复古胶片颗粒 */
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 999;
-    opacity: .08;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    mix-blend-mode: overlay;
-  }
-
-  /* 暗角 */
+  /* 暗角与颗粒 */
   body::before {
     content: "";
     position: fixed;
     inset: 0;
     pointer-events: none;
-    z-index: 998;
-    background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.75) 100%);
+    z-index: 10;
+    background: radial-gradient(circle at center, transparent 40%, rgba(0,0,0,0.9) 100%);
   }
-
-  .stage {
-    position: relative;
-    width: 100%;
-    max-width: 440px;
-    z-index: 2;
-  }
-
-  /* 齿轮装饰 */
-  .gear {
-    position: absolute;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    pointer-events: none;
-    opacity: .35;
-  }
-  .gear::before,
-  .gear::after {
+  body::after {
     content: "";
-    position: absolute;
-    inset: 14%;
-    border: 1px dashed var(--gold-dim);
-    border-radius: 50%;
-  }
-  .gear.g1 {
-    width: 260px; height: 260px;
-    top: -120px; left: -100px;
-    animation: spin 60s linear infinite;
-  }
-  .gear.g2 {
-    width: 180px; height: 180px;
-    bottom: -80px; right: -70px;
-    animation: spin 45s linear infinite reverse;
-    opacity: .25;
-  }
-  .gear.g1::after { inset: 30%; border-style: solid; }
-
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  /* 大本钟剪影 */
-  .bigben {
-    position: absolute;
-    right: -10px;
-    top: -30px;
-    width: 90px;
-    opacity: .18;
+    position: fixed;
+    inset: 0;
     pointer-events: none;
-    filter: drop-shadow(0 0 10px rgba(201,169,110,.2));
+    z-index: 11;
+    opacity: .15;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
   }
 
-  /* 复古怀表 */
-  .pocket-watch {
-    position: absolute;
-    left: -34px;
-    bottom: -46px;
-    width: 120px;
-    opacity: .22;
-    pointer-events: none;
-    filter: drop-shadow(0 0 14px rgba(201,169,110,.25));
-    animation: watchSway 9s ease-in-out infinite;
-    transform-origin: 50% 8%;
+  /* 卡片容器 */
+  .card-container {
+    position: relative;
+    width: 90%;
+    max-width: 400px;
+    z-index: 5;
+    transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), transform 1s cubic-bezier(0.4, 0, 0.2, 1), filter 1s;
   }
 
-  .pocket-watch svg {
-    width: 100%;
-    height: auto;
-  }
-
-  @keyframes watchSway {
-    0%, 100% { transform: rotate(-2deg); }
-    50% { transform: rotate(2.5deg); }
+  .card-container.hide {
+    opacity: 0;
+    transform: scale(0.9) translateY(-20px);
+    filter: blur(10px);
+    pointer-events: none; /* 隐藏后不可点击 */
   }
 
   .card {
-    position: relative;
-    background:
-      linear-gradient(180deg, rgba(255,255,255,.02), transparent 30%),
-      var(--panel);
+    background: linear-gradient(180deg, #1a1a1a, #0a0a0a);
     border: 1px solid var(--line);
-    border-radius: 4px;
-    padding: 44px 34px 36px;
-    box-shadow:
-      0 0 0 1px rgba(201,169,110,.08) inset,
-      0 30px 80px rgba(0,0,0,.8),
-      0 0 120px rgba(201,169,110,.04);
-    animation: reveal 1.1s cubic-bezier(.2,.8,.2,1) both;
+    border-radius: 2px;
+    padding: 50px 30px 40px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8), inset 0 0 0 4px #050505, inset 0 0 0 5px #222;
   }
 
-  .card::before {
+  /* 十字星按钮 */
+  .cross-star {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 40px;
+    background: #050505;
+    border: 1px solid var(--muted);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.4s ease;
+    box-shadow: 0 0 15px rgba(255,255,255,0.1);
+  }
+
+  .cross-star::before, .cross-star::after {
     content: "";
     position: absolute;
-    inset: 6px;
-    border: 1px solid rgba(201,169,110,.12);
-    pointer-events: none;
+    background: var(--white);
+    transition: transform 0.4s ease;
   }
+  .cross-star::before { width: 2px; height: 16px; }
+  .cross-star::after { width: 16px; height: 2px; }
 
-  @keyframes reveal {
-    from { opacity: 0; transform: translateY(24px) scale(.98); filter: blur(6px); }
-    to { opacity: 1; transform: none; filter: blur(0); }
+  .cross-star:hover {
+    box-shadow: 0 0 25px rgba(255,255,255,0.4);
+    transform: translateX(-50%) scale(1.1);
   }
+  .cross-star:hover::before { transform: rotate(45deg); }
+  .cross-star:hover::after { transform: rotate(45deg); }
 
   .eyebrow {
-    text-align: center;
     font-size: 11px;
-    letter-spacing: .42em;
+    letter-spacing: 0.4em;
+    color: var(--muted);
     text-transform: uppercase;
-    color: var(--gold-dim);
-    margin-bottom: 18px;
+    margin-bottom: 20px;
   }
 
   .title {
-    text-align: center;
-    font-size: 26px;
-    letter-spacing: .14em;
-    color: var(--gold);
-    line-height: 1.4;
-    text-shadow: 0 0 24px rgba(201,169,110,.25);
-    margin-bottom: 6px;
-  }
-
-  .title .thin {
-    display: block;
-    font-size: 14px;
-    letter-spacing: .5em;
-    color: var(--muted);
-    margin-top: 8px;
+    font-size: 24px;
+    letter-spacing: 0.15em;
+    color: var(--white);
+    margin-bottom: 10px;
   }
 
   .divider {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 24px 0 28px;
-  }
-  .divider::before,
-  .divider::after {
-    content: "";
-    flex: 1;
+    width: 50px;
     height: 1px;
-    background: linear-gradient(90deg, transparent, var(--line), transparent);
-  }
-  .divider span {
-    font-size: 12px;
-    color: var(--gold-dim);
-    letter-spacing: .3em;
+    background: var(--line);
+    margin: 25px auto;
   }
 
-  /* 密码方框 */
-  .lock-label {
-    text-align: center;
-    font-size: 12px;
-    letter-spacing: .35em;
-    color: var(--muted);
-    margin-bottom: 14px;
-    text-transform: uppercase;
-  }
-
+  /* 密码框 */
   .boxes {
     display: flex;
     justify-content: center;
     gap: 12px;
-    margin-bottom: 10px;
+    margin-bottom: 15px;
   }
 
   .box {
-    width: 54px;
-    height: 64px;
-    background: #0d0d0f;
-    border: 1px solid var(--line);
-    border-radius: 3px;
-    color: var(--gold);
-    font-size: 26px;
+    width: 50px;
+    height: 60px;
+    background: transparent;
+    border: 1px solid var(--muted);
+    color: var(--white);
+    font-size: 24px;
     font-family: "Georgia", serif;
     text-align: center;
     outline: none;
-    transition: border-color .25s, box-shadow .25s, transform .15s;
-    box-shadow: 0 0 0 1px rgba(0,0,0,.6) inset;
+    transition: all 0.3s;
   }
   .box:focus {
-    border-color: var(--gold-dim);
-    box-shadow: 0 0 0 1px rgba(201,169,110,.2) inset, 0 0 18px rgba(201,169,110,.15);
+    border-color: var(--white);
+    box-shadow: 0 0 15px rgba(255,255,255,0.2);
   }
-  .box.filled { transform: translateY(-2px); }
   .box.error {
-    border-color: var(--red);
-    animation: shake .4s;
+    border-color: #666;
+    animation: shake 0.4s;
   }
   @keyframes shake {
-    0%,100% { transform: translateX(0); }
-    25% { transform: translateX(-6px); }
-    75% { transform: translateX(6px); }
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
   }
 
   .hint {
-    text-align: center;
     font-size: 12px;
     color: var(--muted);
     min-height: 18px;
-    letter-spacing: .1em;
-    margin-bottom: 22px;
-    transition: color .3s;
+    margin-bottom: 30px;
+    transition: color 0.3s;
   }
-  .hint.err { color: #b56a6a; }
 
   .btn {
-    display: block;
     width: 100%;
-    padding: 14px;
+    padding: 15px;
     background: transparent;
-    border: 1px solid var(--gold-dim);
-    border-radius: 3px;
-    color: var(--gold);
+    border: 1px solid var(--line);
+    color: var(--white);
     font-family: inherit;
-    font-size: 14px;
-    letter-spacing: .32em;
+    font-size: 13px;
+    letter-spacing: 0.3em;
     text-transform: uppercase;
     cursor: pointer;
-    transition: all .3s;
-    position: relative;
-    overflow: hidden;
+    transition: all 0.3s;
   }
-  .btn:hover {
-    background: rgba(201,169,110,.08);
-    box-shadow: 0 0 30px rgba(201,169,110,.15);
-    letter-spacing: .4em;
-  }
-  .btn:active { transform: scale(.99); }
+  .btn:hover { background: rgba(255,255,255,0.05); }
 
-  .footer {
-    text-align: center;
-    font-size: 11px;
-    color: #4a463f;
-    letter-spacing: .25em;
-    margin-top: 26px;
-    text-transform: uppercase;
-  }
-
-  /* 解锁内容 */
-  .unlocked {
-    display: none;
-    text-align: center;
-    animation: reveal 1s ease both;
-  }
-  .unlocked.show { display: block; }
-
-  .unlocked .seal {
-    width: 64px; height: 64px;
-    margin: 0 auto 20px;
-    border: 1px solid var(--gold-dim);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    color: var(--gold);
-    font-size: 26px;
-    box-shadow: 0 0 30px rgba(201,169,110,.15);
-  }
-
-  .unlocked h2 {
-    font-size: 22px;
-    letter-spacing: .18em;
-    color: var(--gold);
-    margin-bottom: 10px;
-  }
-  .unlocked p {
-    font-size: 14px;
-    color: var(--muted);
-    line-height: 1.9;
-    letter-spacing: .06em;
-  }
-
-  .hidden { display: none !important; }
-
-  /* 电影感扫描线 */
-  .scanline {
+  /* 画布：用于绘制光感粒子 */
+  #canvas {
     position: fixed;
-    inset: 0;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 1s ease;
     pointer-events: none;
-    z-index: 997;
-    background: repeating-linear-gradient(
-      to bottom,
-      transparent 0px,
-      transparent 3px,
-      rgba(0,0,0,.12) 4px
-    );
-    opacity: .35;
+  }
+  
+  #canvas.show {
+    opacity: 1;
   }
 
-  @media (max-width: 420px) {
-    .box { width: 46px; height: 56px; font-size: 22px; }
-    .card { padding: 34px 22px 28px; }
-    .title { font-size: 22px; }
-    .pocket-watch { width: 86px; left: -20px; bottom: -34px; opacity: .18; }
+  /* 重播提示 */
+  .replay-tip {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    opacity: 0;
+    transition: opacity 1s ease;
+    z-index: 12;
+    pointer-events: none;
   }
+  .replay-tip.show {
+    opacity: 1;
+  }
+
 </style>
 </head>
 <body>
 
-<div class="scanline"></div>
+<!-- 粒子画布 -->
+<canvas id="canvas"></canvas>
 
-<div class="stage">
-  <!-- 齿轮 -->
-  <div class="gear g1"></div>
-  <div class="gear g2"></div>
-
-  <!-- 大本钟剪影 -->
-  <svg class="bigben" viewBox="0 0 100 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M50 2 L58 18 H42 Z" fill="#c9a96e"/>
-    <rect x="42" y="18" width="16" height="30" fill="#c9a96e"/>
-    <circle cx="50" cy="42" r="11" stroke="#c9a96e" stroke-width="2"/>
-    <line x1="50" y1="42" x2="50" y2="35" stroke="#c9a96e" stroke-width="1.5"/>
-    <line x1="50" y1="42" x2="56" y2="44" stroke="#c9a96e" stroke-width="1.5"/>
-    <rect x="44" y="48" width="12" height="150" fill="#c9a96e"/>
-    <rect x="36" y="70" width="28" height="6" fill="#c9a96e" opacity=".6"/>
-    <rect x="36" y="120" width="28" height="6" fill="#c9a96e" opacity=".6"/>
-    <rect x="30" y="198" width="40" height="8" fill="#c9a96e" opacity=".7"/>
-  </svg>
-
-  <!-- 复古怀表 -->
-  <div class="pocket-watch" aria-hidden="true">
-    <svg viewBox="0 0 120 170" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M60 6 C52 6 46 12 46 20 C46 26 50 30 54 32"
-            stroke="#8a7448" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <circle cx="60" cy="8" r="5" stroke="#c9a96e" stroke-width="1.6"/>
-      <circle cx="60" cy="8" r="1.8" fill="#c9a96e"/>
-      <rect x="54" y="30" width="12" height="8" rx="2" fill="#8a7448"/>
-      <rect x="57" y="38" width="6" height="4" fill="#c9a96e"/>
-      <circle cx="60" cy="92" r="52" stroke="#c9a96e" stroke-width="2"/>
-      <circle cx="60" cy="92" r="47" stroke="#8a7448" stroke-width="1" opacity=".8"/>
-      <circle cx="60" cy="92" r="44" fill="#0d0d0f" stroke="#c9a96e" stroke-width="1.2"/>
-      <g stroke="#8a7448" stroke-width="1" opacity=".7">
-        <line x1="60" y1="50" x2="60" y2="56"/>
-        <line x1="60" y1="128" x2="60" y2="134"/>
-        <line x1="18" y1="92" x2="24" y2="92"/>
-        <line x1="96" y1="92" x2="102" y2="92"/>
-        <line x1="30" y1="62" x2="34" y2="66"/>
-        <line x1="90" y1="62" x2="86" y2="66"/>
-        <line x1="30" y1="122" x2="34" y2="118"/>
-        <line x1="90" y1="122" x2="86" y2="118"/>
-      </g>
-      <g fill="#c9a96e" font-family="Georgia, serif" font-size="9" text-anchor="middle">
-        <text x="60" y="58">XII</text>
-        <text x="60" y="132">VI</text>
-        <text x="22" y="95">IX</text>
-        <text x="98" y="95">III</text>
-      </g>
-      <line x1="60" y1="92" x2="60" y2="68" stroke="#c9a96e" stroke-width="2" stroke-linecap="round"/>
-      <line x1="60" y1="92" x2="78" y2="98" stroke="#c9a96e" stroke-width="1.6" stroke-linecap="round"/>
-      <circle cx="60" cy="92" r="3" fill="#c9a96e"/>
-      <circle cx="60" cy="92" r="52" stroke="#c9a96e" stroke-width="1" opacity=".35"/>
-    </svg>
-  </div>
-
+<!-- 贺卡区域 -->
+<div class="card-container" id="cardContainer">
   <div class="card">
-    <!-- 锁定状态 -->
-    <div id="lockView">
-      <div class="eyebrow">Guo Shi Ya · Private Archive</div>
-      <h1 class="title">
-        □□□□Lock
-        <span class="thin">Merry Christmas</span>
-      </h1>
-
-      <div class="divider"><span>✦</span></div>
-
-      <div class="lock-label">Enter Passcode</div>
-
-      <div class="boxes" id="boxes">
-        <input class="box" maxlength="1" autocomplete="off" inputmode="text" />
-        <input class="box" maxlength="1" autocomplete="off" inputmode="text" />
-        <input class="box" maxlength="1" autocomplete="off" inputmode="text" />
-        <input class="box" maxlength="1" autocomplete="off" inputmode="text" />
-      </div>
-
-      <div class="hint" id="hint">四字密语 · 首字母大写</div>
-
-      <button class="btn" id="unlockBtn">Unlock</button>
-
-      <div class="footer">London · 1890 · Archive No. 7</div>
+    <!-- 十字星触发按钮 -->
+    <div class="cross-star" id="triggerStar" title="点击开启"></div>
+    
+    <div class="eyebrow">Guo Shi Ya · Private Archive</div>
+    <h1 class="title">□□□□Lock</h1>
+    <div class="divider"></div>
+    
+    <div class="boxes" id="boxes">
+      <input class="box" maxlength="1" autocomplete="off" />
+      <input class="box" maxlength="1" autocomplete="off" />
+      <input class="box" maxlength="1" autocomplete="off" />
+      <input class="box" maxlength="1" autocomplete="off" />
     </div>
-
-    <!-- 解锁状态 -->
-    <div class="unlocked" id="unlockedView">
-      <div class="seal">✦</div>
-      <h2>Guo Shi Ya</h2>
-      <p>
-        Merry Christmas.<br>
-        齿轮转动，钟声穿过雾都的夜。<br>
-        愿这封旧信，抵达你手中。
-      </p>
-      <div class="divider"><span>✦</span></div>
-      <div class="footer">Unlocked · Archive No. 7</div>
-    </div>
+    <div class="hint" id="hint">四字密语 · Merry Christmas</div>
+    
+    <button class="btn" id="unlockBtn">Unlock</button>
   </div>
 </div>
 
+<!-- 重播提示 -->
+<div class="replay-tip" id="replayTip">点击屏幕重播</div>
+
 <script>
-  const PASSWORD = "Sher"; // 方框密码
+  // --- 密码验证逻辑 ---
+  const PASSWORD = "Sher";
   const boxes = Array.from(document.querySelectorAll(".box"));
   const hint = document.getElementById("hint");
   const unlockBtn = document.getElementById("unlockBtn");
-  const lockView = document.getElementById("lockView");
-  const unlockedView = document.getElementById("unlockedView");
+  const cardContainer = document.getElementById("cardContainer");
+  const canvas = document.getElementById("canvas");
+  const replayTip = document.getElementById("replayTip");
+  const triggerStar = document.getElementById("triggerStar");
 
   boxes.forEach((box, i) => {
     box.addEventListener("input", () => {
       box.value = box.value.slice(0, 1);
-      box.classList.toggle("filled", !!box.value);
       box.classList.remove("error");
-      if (box.value && i < boxes.length - 1) {
-        boxes[i + 1].focus();
-      }
-      checkAuto();
+      if (box.value && i < boxes.length - 1) boxes[i + 1].focus();
+      if (boxes.map(b => b.value).join("").length === 4) setTimeout(tryUnlock, 200);
     });
-
     box.addEventListener("keydown", (e) => {
-      if (e.key === "Backspace" && !box.value && i > 0) {
-        boxes[i - 1].focus();
-      }
-      if (e.key === "Enter") {
-        tryUnlock();
-      }
-    });
-
-    box.addEventListener("paste", (e) => {
-      e.preventDefault();
-      const text = (e.clipboardData || window.clipboardData).getData("text").trim();
-      if (!text) return;
-      const chars = text.slice(0, boxes.length).split("");
-      chars.forEach((ch, idx) => {
-        if (boxes[idx]) {
-          boxes[idx].value = ch;
-          boxes[idx].classList.add("filled");
-        }
-      });
-      const next = Math.min(chars.length, boxes.length - 1);
-      boxes[next].focus();
-      checkAuto();
+      if (e.key === "Backspace" && !box.value && i > 0) boxes[i - 1].focus();
+      if (e.key === "Enter") tryUnlock();
     });
   });
 
-  function getValue() {
-    return boxes.map(b => b.value).join("");
-  }
-
-  function checkAuto() {
-    if (getValue().length === boxes.length) {
-      setTimeout(tryUnlock, 160);
-    }
-  }
-
   function tryUnlock() {
-    const val = getValue();
+    const val = boxes.map(b => b.value).join("");
     if (val === PASSWORD) {
-      hint.textContent = "Access granted.";
-      hint.classList.remove("err");
-      setTimeout(() => {
-        lockView.classList.add("hidden");
-        unlockedView.classList.add("show");
-      }, 380);
+      hint.textContent = "Access Granted";
+      triggerStar.style.boxShadow = "0 0 30px rgba(255,255,255,0.8)";
+      triggerStar.style.borderColor = "#fff";
     } else {
-      hint.textContent = "密语错误 · 请重试";
-      hint.classList.add("err");
+      hint.textContent = "密语错误";
       boxes.forEach(b => {
+        b.value = "";
         b.classList.add("error");
         setTimeout(() => b.classList.remove("error"), 500);
       });
-      setTimeout(() => {
-        boxes.forEach(b => {
-          b.value = "";
-          b.classList.remove("filled", "error");
-        });
-        boxes[0].focus();
-      }, 600);
+      boxes[0].focus();
+    }
+  }
+  unlockBtn.addEventListener("click", tryUnlock);
+
+  // --- 动画与粒子系统 ---
+  const ctx = canvas.getContext("2d");
+  let width, height;
+  let particles = [];
+  let animationFrameId;
+  let isAnimating = false;
+
+  // 调整画布尺寸，适配屏幕
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  // 粒子类
+  class Particle {
+    constructor() {
+      this.reset();
+      // 初始位置在屏幕底部，随机散布
+      this.x = Math.random() * width;
+      this.y = height + Math.random() * 100;
+      
+      // 随机赋予一个目标角度和半径，模拟旋转上升
+      this.angle = Math.random() * Math.PI * 2;
+      this.radius = Math.random() * (width * 0.3) + 20;
+      this.speed = Math.random() * 0.05 + 0.02;
+      this.size = Math.random() * 2 + 0.5;
+      this.alpha = 0;
+    }
+
+    reset() {
+      this.x = Math.random() * width;
+      this.y = height;
+      this.angle = Math.random() * Math.PI * 2;
+      this.radius = Math.random() * (width * 0.2);
+      this.alpha = 0;
+    }
+
+    update(progress) {
+      // 随着 progress (0到1) 增加，粒子逐渐形成圣诞树形状
+      // 屏幕尺寸：上下各留出空间 (上4cm，下2cm)
+      const treeTop = height * 0.25; // 离顶部约四分之一 (近似4cm)
+      const treeBottom = height * 0.85; // 离底部留空 (近似2cm)
+      
+      // 目标Y位置：从树顶到树底
+      const targetY = treeTop + (1 - Math.random()) * (treeBottom - treeTop);
+      
+      // 目标X位置：根据目标Y的宽度（三角形）计算
+      const maxWidth = width * 0.6;
+      const yRatio = (targetY - treeTop) / (treeBottom - treeTop); // 0 到 1
+      const currentWidth = maxWidth * yRatio;
+      const targetX = width / 2 + (Math.random() - 0.5) * currentWidth;
+
+      // 平滑插值向目标位置靠近
+      this.x += (targetX - this.x) * 0.05;
+      this.y += (targetY - this.y) * 0.05;
+
+      // 旋转汇聚的光感
+      this.x += Math.cos(this.angle) * 2;
+      this.y += Math.sin(this.angle) * 2;
+      this.angle += this.speed;
+
+      // 透明度渐变
+      this.alpha = Math.min(1, this.alpha + 0.02) * progress;
+    }
+
+    draw() {
+      ctx.fillStyle = `rgba(255, 255, 255, ${this.alpha})`;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fill();
+      
+      // 光晕效果
+      if (Math.random() > 0.8) {
+        ctx.fillStyle = `rgba(255, 255, 255, ${this.alpha * 0.3})`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size * 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
   }
 
-  unlockBtn.addEventListener("click", tryUnlock);
-  boxes[0].focus();
+  function initParticles() {
+    particles = [];
+    // 粒子的数量，决定了树的浓密程度
+    for (let i = 0; i < 350; i++) {
+      particles.push(new Particle());
+    }
+  }
+
+  let animationProgress = 0;
+
+  function animate() {
+    ctx.clearRect(0, 0, width, height);
+    
+    // 背景画一点微弱的星芒
+    ctx.fillStyle = "rgba(255,255,255,0.02)";
+    ctx.beginPath();
+    ctx.arc(width/2, height * 0.1, width * 0.8, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (animationProgress < 1) {
+      animationProgress += 0.003; // 控制汇聚速度
+    }
+
+    particles.forEach(p => {
+      p.update(animationProgress);
+      p.draw();
+    });
+
+    // 树顶星星点缀
+    if (animationProgress > 0.5) {
+      const starAlpha = (animationProgress - 0.5) * 2;
+      ctx.fillStyle = `rgba(255, 255, 255, ${starAlpha})`;
+      ctx.shadowBlur = 20;
+      ctx.shadowColor = "white";
+      ctx.beginPath();
+      ctx.arc(width / 2, height * 0.25 - 10, 3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+
+    if (isAnimating) {
+      animationFrameId = requestAnimationFrame(animate);
+    }
+  }
+
+  function startTreeAnimation() {
+    // 隐藏卡片
+    cardContainer.classList.add("hide");
+    
+    setTimeout(() => {
+      // 显示画布
+      canvas.classList.add("show");
+      isAnimating = true;
+      animationProgress = 0;
+      initParticles();
+      
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
+      animate();
+
+      // 显示重播提示
+      setTimeout(() => { replayTip.classList.add("show"); }, 2500);
+    }, 800); // 等卡片模糊消失的动画播完
+  }
+
+  // 点击十字星触发
+  triggerStar.addEventListener("click", () => {
+    startTreeAnimation();
+  });
+
+  // 点击屏幕重播
+  canvas.addEventListener("click", () => {
+    if (!isAnimating) return;
+    
+    // 重新开始动画
+    animationProgress = 0;
+    initParticles();
+    replayTip.classList.remove("show");
+    
+    setTimeout(() => { replayTip.classList.add("show"); }, 2500);
+  });
+
 </script>
 </body>
-        </html>
+</html>
